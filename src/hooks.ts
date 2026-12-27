@@ -50,7 +50,7 @@ const isTopmost = (container: HTMLElement) => {
 const useKeyboardLayer = (
     active: boolean,
     trapFocus: boolean,
-    ref: RefObject<HTMLElement>,
+    ref: RefObject<HTMLElement | null>,
 ): void => {
     useEffect(() => {
         const container = ref.current
@@ -128,7 +128,10 @@ const getFocusable = (container: HTMLElement) =>
             el.tabIndex >= 0 && isVisible(el) && !isSkippedRadio(el, all),
     )
 
-const useFocusTrap = (active: boolean, ref: RefObject<HTMLElement>): void => {
+const useFocusTrap = (
+    active: boolean,
+    ref: RefObject<HTMLElement | null>,
+): void => {
     // Read while rendering: by the time effects run, an `autoFocus` inside the
     // drawer has already moved the focus.
     const previousFocus = useRef<Element | null>(null)
@@ -209,7 +212,7 @@ const useFocusTrap = (active: boolean, ref: RefObject<HTMLElement>): void => {
 const useEscape = (
     active: boolean,
     trapFocus: boolean,
-    ref: RefObject<HTMLElement>,
+    ref: RefObject<HTMLElement | null>,
     onEscape: () => void,
 ): void => {
     const callback = useRef(onEscape)
@@ -244,7 +247,7 @@ type KeyboardOptions = {
 }
 
 export const useKeyboard = (
-    ref: RefObject<HTMLElement>,
+    ref: RefObject<HTMLElement | null>,
     { open, trapFocus, closeOnEscape, onEscape }: KeyboardOptions,
 ): void => {
     useKeyboardLayer(open && (trapFocus || closeOnEscape), trapFocus, ref)

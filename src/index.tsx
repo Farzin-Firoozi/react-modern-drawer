@@ -13,6 +13,8 @@ type Props = {
     children?: React.ReactNode
     duration?: number
     overlayOpacity?: number
+    // Not `string`, because narrowing a published type would be breaking.
+    // eslint-disable-next-line @typescript-eslint/no-wrapper-object-types
     overlayColor?: String
     enableOverlay?: boolean
     style?: CSSProperties
