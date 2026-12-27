@@ -7,8 +7,10 @@ declare module '*.css' {
     export default content
 }
 
-interface SvgrComponent
-    extends React.StatelessComponent<React.SVGAttributes<SVGElement>> {}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+interface SvgrComponent extends React.StatelessComponent<
+    React.SVGAttributes<SVGElement>
+> {}
 
 declare module '*.svg' {
     const svgUrl: string

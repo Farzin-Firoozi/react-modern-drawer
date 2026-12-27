@@ -31,6 +31,7 @@ jobs:
                   cache: yarn
             # Installing also builds the package, through the prepare script.
             - run: yarn install --frozen-lockfile
+            - run: yarn lint
             - run: yarn typecheck
             - name: Install React ${{ matrix.react }}
               run: >-
