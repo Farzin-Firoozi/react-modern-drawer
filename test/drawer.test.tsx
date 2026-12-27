@@ -1,9 +1,9 @@
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import Drawer from '../src'
+import { hydrate } from './hydrate'
 
 afterEach(() => {
     cleanup()
@@ -21,7 +21,7 @@ describe('server rendering', () => {
         const error = vi.spyOn(console, 'error').mockImplementation(() => {})
         const onRecoverableError = vi.fn()
         await act(async () => {
-            hydrateRoot(root, ui, { onRecoverableError })
+            hydrate(root, ui, { onRecoverableError })
         })
         expect(error).not.toHaveBeenCalled()
         expect(onRecoverableError).not.toHaveBeenCalled()
@@ -43,7 +43,7 @@ describe('several React roots', () => {
             return { host, ui }
         })
         await act(async () => {
-            hosts.forEach(({ host, ui }) => hydrateRoot(host, ui))
+            hosts.forEach(({ host, ui }) => hydrate(host, ui))
         })
         fireEvent.click(hosts[1].host.querySelector('.EZDrawer__overlay')!)
         expect(closed).toEqual([1])
