@@ -120,11 +120,9 @@ If you like this package please consider giving it a star.
 
 ## Contribution
 
-clone the project and run `yarn install` then run `yarn start` to run the main project.
+clone the project and run `yarn install`, then run `yarn start` to open the demo. It uses the source of the component, so your changes show up right away.
 
-run `yarn test` to run the tests.
-
-then `cd example` and run `yarn start` to start the development example in order to test the component.
+run `yarn test` to run the tests and `yarn build` to build the package.
 
 any PRs are welcome!
 

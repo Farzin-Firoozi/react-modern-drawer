@@ -1,5 +1,3 @@
-This example was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The demo of react-modern-drawer. It uses the package source from the parent directory.
 
-It is linked to the react-modern-drawer package in the parent directory for development purposes.
-
-You can run `yarn install` and then `yarn start` to test your package.
+Run `yarn install` and then `yarn start` in the root of the repository.

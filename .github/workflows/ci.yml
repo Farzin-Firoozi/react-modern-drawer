@@ -33,6 +33,7 @@ jobs:
             - run: yarn install --frozen-lockfile
             - run: yarn lint
             - run: yarn typecheck
+            - run: yarn build:example
             - name: Install React ${{ matrix.react }}
               run: >-
                   yarn add --dev --ignore-scripts
