@@ -11,16 +11,32 @@ permissions:
 jobs:
     test:
         runs-on: ubuntu-latest
+        name: test (React ${{ matrix.react }})
         strategy:
+            fail-fast: false
             matrix:
-                node: [22, 24]
+                include:
+                    # Testing Library 12 is the last version for React 17.
+                    - react: 17
+                      testing-library: 12
+                    - react: 18
+                      testing-library: 16
+                    - react: 19
+                      testing-library: 16
         steps:
             - uses: actions/checkout@v7
             - uses: actions/setup-node@v7
               with:
-                  node-version: ${{ matrix.node }}
+                  node-version: 24
                   cache: yarn
             # Installing also builds the package, through the prepare script.
             - run: yarn install --frozen-lockfile
             - run: yarn typecheck
+            - name: Install React ${{ matrix.react }}
+              run: >-
+                  yarn add --dev --ignore-scripts
+                  react@${{ matrix.react }}
+                  react-dom@${{ matrix.react }}
+                  @testing-library/react@${{ matrix.testing-library }}
+            - run: node -p "'React ' + require('react').version"
             - run: yarn test
