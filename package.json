@@ -1,6 +1,6 @@
 {
     "name": "react-modern-drawer",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Creating drawers in react made easy!",
     "author": "Farzin-Firoozi",
     "license": "MIT",
@@ -8,10 +8,13 @@
     "css": "dist/index.css",
     "main": "dist/index.js",
     "module": "dist/index.modern.js",
+    "types": "dist/index.d.ts",
     "source": "src/index.tsx",
     "scripts": {
-        "build": "microbundle-crl --no-compress --format modern,cjs --css-modules false",
+        "build": "microbundle-crl --no-compress --format modern,cjs --css-modules false && node scripts/add-use-client.mjs",
         "start": "microbundle-crl watch --no-compress --format modern,cjs --css-modules false",
+        "test": "vitest run",
+        "typecheck": "tsc --noEmit --skipLibCheck -p .",
         "prepare": "run-s build",
         "predeploy": "cd example && yarn install && yarn run build",
         "deploy": "gh-pages -d example/build"
@@ -21,6 +24,8 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.1.1",
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
         "@types/node": "^20.12.7",
         "@types/react": "^18.3.1",
         "@types/react-dom": "^18.3.0",
@@ -39,6 +44,7 @@
         "eslint-plugin-standard": "^5.0.0",
         "gh-pages": "^6.1.1",
         "globals": "^15.1.0",
+        "jsdom": "^31.3.0",
         "microbundle-crl": "^0.13.11",
         "npm-run-all": "^4.1.5",
         "prettier": "^3.2.5",
@@ -46,7 +52,9 @@
         "react-dom": "^18.3.1",
         "react-scripts": "^5.0.1",
         "typescript": "^5.4.5",
-        "typescript-eslint": "^7.8.0"
+        "typescript-eslint": "^7.8.0",
+        "vite": "^8.4.6",
+        "vitest": "^5.1.2"
     },
     "files": [
         "dist"
