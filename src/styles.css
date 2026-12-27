@@ -2,15 +2,21 @@
     display: none;
 }
 .EZDrawer .EZDrawer__checkbox:checked ~ .EZDrawer__overlay {
-    display: block;
+    visibility: visible;
     opacity: 1;
+}
+/* Clicks go through to the page while the overlay is fading out. */
+.EZDrawer .EZDrawer__checkbox:not(:checked) ~ .EZDrawer__overlay {
+    pointer-events: none;
 }
 .EZDrawer .EZDrawer__checkbox:checked ~ .EZDrawer__container {
     visibility: visible;
     transform: translate3d(0, 0, 0) !important;
 }
 .EZDrawer .EZDrawer__overlay {
-    display: none;
+    display: block;
+    visibility: hidden;
+    transition-property: opacity, visibility;
     height: 100vh;
     left: 0;
     position: fixed;
@@ -23,4 +29,11 @@
     background: white;
     transition: all;
     box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.1);
+}
+/*
+ * Keeps the drawer out from under mobile browser bars. Browsers without `dvh`
+ * ignore this, and `:where` lets any `max-height` of yours win.
+ */
+:where(.EZDrawer__container) {
+    max-height: 100dvh;
 }
